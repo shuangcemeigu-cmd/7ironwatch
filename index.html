@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  WHERE TO CHANGE THINGS
+  - Business name and contact link: js/site.js (one object, applied to the whole page).
+    The same two values also appear as plain text in this file so the page reads
+    without JavaScript; search for data-site-name and data-contact to find them.
+  - Absolute address used by link previews: the two SHARE lines just below.
+  - Strap photos: the STRAP PHOTOS block further down. One figure per photo.
+-->
+<title>7Iron | Watch parts, components and straps, New York</title>
+<meta name="description" content="7Iron sells watch parts, components and straps in New York, and buys, sells and trades used watches. Tell us what you need.">
+<meta name="theme-color" content="#e8ebee">
+
+<!-- SHARE: absolute address of the live site. Change the domain on these two lines only. -->
+<meta property="og:url" content="https://shuangcemeigu-cmd.github.io/7ironwatch/">
+<meta property="og:image" content="https://shuangcemeigu-cmd.github.io/7ironwatch/img/og.png">
+<!-- /SHARE -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="7Iron">
+<meta property="og:title" content="7Iron | Watch parts, components and straps, New York">
+<meta property="og:description" content="Watch parts, components and straps. We also buy, sell and trade used watches. Tell us what you need.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration of a wristwatch beside the name 7Iron">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#parts">Skip to content</a>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="svh" aria-hidden="true"></div>
+
+<header class="top">
+  <a data-contact href="https://instagram.com/7ironwatch" rel="noopener">Instagram</a>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <noscript><img class="poster" src="img/poster.png" width="720" height="720" alt="Illustration of a wristwatch"></noscript>
+    <div class="hero-copy fades">
+      <h1 data-site-name>7Iron</h1>
+      <p class="lede">Watch parts, components and straps. New&nbsp;York.</p>
+      <p class="note">The hands are set to New York time.</p>
+    </div>
+  </section>
+
+  <section id="parts" class="parts">
+    <div class="act">
+      <div class="copy">
+        <h2>We sell watch parts, components and straps.</h2>
+        <p>Looking for something in particular? Tell us what you need.</p>
+        <a class="btn" data-contact href="https://instagram.com/7ironwatch" rel="noopener">Tell us what you need</a>
+      </div>
+    </div>
+
+    <div class="straps" id="straps">
+      <div class="straps-head">
+        <h3>Straps</h3>
+        <p>Some of the straps we sell. Ask us about any of them, or about one you do not see here.</p>
+      </div>
+
+      <!-- STRAP PHOTOS. One <figure> per photo: replace the file in img/straps/ to swap a photo,
+           delete a figure to remove it. Any number works; with none, the heading above stands alone. -->
+      <div class="strap-grid">
+        <figure style="--i:0">
+          <div class="ph"><img src="img/straps/strap-1.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Two-piece glossy black strap with a croc pattern, on a dark surface"></div>
+          <figcaption>Glossy black, croc pattern</figcaption>
+        </figure>
+        <figure style="--i:1">
+          <div class="ph"><img src="img/straps/strap-2.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Three black straps with curved ends, in three lengths"></div>
+          <figcaption>Black, curved ends, three lengths</figcaption>
+        </figure>
+        <figure style="--i:2">
+          <div class="ph"><img src="img/straps/strap-3.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Three soft bands held in a hand: pink, grey and black"></div>
+          <figcaption>Soft bands in pink, grey and black</figcaption>
+        </figure>
+        <figure style="--i:3">
+          <div class="ph"><img src="img/straps/strap-4.jpg" width="620" height="620" loading="lazy" decoding="async" alt="Grained straps in slate and orange with pale contrast stitching"></div>
+          <figcaption>Grained, slate and orange, contrast stitching</figcaption>
+        </figure>
+        <figure style="--i:4">
+          <div class="ph"><img src="img/straps/strap-5.jpg" width="610" height="610" loading="lazy" decoding="async" alt="Grained taupe straps with pale contrast stitching"></div>
+          <figcaption>Grained, taupe, contrast stitching</figcaption>
+        </figure>
+      </div>
+      <!-- /STRAP PHOTOS -->
+    </div>
+  </section>
+
+  <section id="watches" class="watches">
+    <div class="copy fades">
+      <h2>We also buy, sell and trade used watches.</h2>
+      <p>Have one to sell or trade, or looking for one? Send us a message.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="copy">
+      <h2>Tell us what you need.</h2>
+      <p>Parts, components, straps or a used watch. We are on Instagram.</p>
+      <a class="handle" data-contact data-contact-handle href="https://instagram.com/7ironwatch" rel="noopener">@7ironwatch</a>
+    </div>
+    <footer>
+      <img src="img/logo.jpg" width="320" height="320" loading="lazy" alt="7Iron logo" data-site-logo>
+      <p><span data-site-name>7Iron</span> is independent and not affiliated with any watch manufacturer.</p>
+    </footer>
+  </section>
+</main>
+
+<script src="js/site.js" defer></script>
+<script src="js/movement.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ground: #e8ebee;
+  --ink: #121826;
+  --ink-soft: #465063;
+  --navy: #171a1f;
+  --steel: #c9d0d8;
+  --blue: #2e5c9e;
+  --blue-hi: #7fa9e8;
+  --edge: clamp(1.25rem, 6vw, 6.5rem);
+  --vh: 1vh;
+}
+@supports (height: 1svh) { :root { --vh: 1svh; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 2px; }
+.contact :focus-visible { outline-color: var(--blue-hi); }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  background: var(--ink); color: #fff; padding: .6rem 1rem; border-radius: 4px;
+}
+.skip:focus { top: 1rem; }
+
+/* The stage: one fixed canvas behind the copy. */
+#stage {
+  position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh;
+  z-index: 0; pointer-events: none; display: none;
+  transition: opacity .2s linear;
+}
+.js #stage { display: block; }
+#svh { position: fixed; left: 0; top: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
+
+.top {
+  position: absolute; top: 0; right: 0; z-index: 5;
+  padding: 1.1rem var(--edge);
+}
+.top a {
+  color: var(--ink); text-decoration: none; font-weight: 600; font-stretch: 112%;
+  font-size: .95rem; padding: .5rem 0; display: inline-block;
+  border-bottom: 2px solid currentColor;
+}
+
+.copy, .hero-copy, .straps, footer { position: relative; z-index: 2; }
+
+/* Type */
+h1 {
+  font-weight: 800; font-stretch: 125%;
+  font-size: clamp(4.5rem, 24vw, 7.5rem);
+  line-height: .86; letter-spacing: -.035em;
+}
+.lede { font-size: 1.2rem; font-weight: 500; line-height: 1.3; margin-top: 1.1rem; max-width: 22ch; }
+.note { display: none; margin-top: .6rem; font-size: .875rem; color: var(--ink-soft); }
+.js .note { display: block; }
+
+h2 {
+  font-weight: 750; font-stretch: 118%;
+  font-size: clamp(1.75rem, 7.4vw, 2.3rem);
+  line-height: 1.04; letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.copy p { margin-top: .9rem; max-width: 34ch; color: var(--ink-soft); }
+
+.btn {
+  display: inline-block; margin-top: 1.25rem;
+  background: var(--ink); color: #fff; text-decoration: none;
+  font-weight: 650; font-stretch: 112%;
+  padding: .85rem 1.35rem; border-radius: 5px;
+  transition: background-color .15s;
+}
+.btn:hover { background: var(--blue); }
+
+/* Hero */
+.hero { position: relative; min-height: calc(var(--vh) * 100); }
+.hero-copy { position: absolute; left: var(--edge); right: var(--edge); bottom: 1.75rem; }
+.poster { width: min(78vw, 46vh); margin: 0 auto; padding-top: 12vh; }
+
+/* Parts: the long scroll the movement comes apart in. */
+.act { padding: 4rem var(--edge); }
+.js .act { min-height: 340vh; padding-top: 0; padding-bottom: 0; }
+.js .act .copy { position: sticky; top: calc(var(--vh) * 59); padding-bottom: 1.5rem; }
+
+/* Straps */
+.straps { padding: 3rem var(--edge) 7rem; background: var(--ground); }
+.straps-head h3 {
+  font-weight: 800; font-stretch: 125%;
+  font-size: clamp(2.6rem, 13vw, 6rem); line-height: .9; letter-spacing: -.03em;
+}
+.straps-head p { margin-top: 1rem; max-width: 36ch; color: var(--ink-soft); }
+.strap-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem .75rem; margin-top: 2.25rem;
+}
+.strap-grid figure:first-child:nth-last-child(odd) { grid-column: span 2; }
+.ph {
+  aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--steel);
+  position: relative;
+}
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+/* One shared, non-destructive finish so five different shoots sit as a set. */
+.ph::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(18, 24, 38, .16);
+  background: radial-gradient(120% 120% at 50% 40%, transparent 55%, rgba(18, 24, 38, .16));
+}
+figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.3; font-weight: 500; }
+.no-photos .strap-grid { display: none; }
+.no-photos.straps { padding-bottom: 4rem; }
+
+.js .strap-grid .ph { clip-path: inset(0 0 100% 0); transition: clip-path .9s cubic-bezier(.2, .7, .1, 1); transition-delay: calc(var(--i) * 90ms); }
+.js .strap-grid .ph img { transform: scale(1.14); transition: transform 1.4s cubic-bezier(.2, .7, .1, 1); transition-delay: calc(var(--i) * 90ms); }
+.js .strap-grid figcaption { opacity: 0; transition: opacity .5s linear; transition-delay: calc(var(--i) * 90ms + .45s); }
+.js .strap-grid.in .ph { clip-path: inset(0); }
+.js .strap-grid.in .ph img { transform: none; }
+.js .strap-grid.in figcaption { opacity: 1; }
+
+/* Used watches, then contact */
+.watches, .contact { padding: 4rem var(--edge); }
+.js .watches { min-height: calc(var(--vh) * 100); padding-top: calc(var(--vh) * 60); padding-bottom: 2rem; }
+.contact { background: var(--navy); color: #eef1f4; }
+.js .contact { min-height: calc(var(--vh) * 100); padding-top: calc(var(--vh) * 54); padding-bottom: 0; display: flex; flex-direction: column; }
+.contact .copy p { color: #aab3bf; }
+.handle {
+  display: inline-block; margin-top: 1rem;
+  font-weight: 800; font-stretch: 125%; letter-spacing: -.03em; line-height: 1.1;
+  font-size: clamp(2rem, 10.5vw, 3.2rem);
+  color: #fff; text-decoration: underline; text-decoration-color: var(--blue-hi);
+  text-decoration-thickness: .08em; text-underline-offset: .14em;
+  transition: color .15s;
+}
+.handle:hover { color: var(--blue-hi); }
+footer {
+  margin-top: auto; padding: 2.5rem 0 1.5rem;
+  display: flex; align-items: center; gap: .9rem;
+  font-size: .8125rem; color: #8b95a3; line-height: 1.4;
+}
+footer img { width: 56px; height: 56px; flex: none; }
+footer p { max-width: 38ch; }
+
+/* Side-by-side layout: copy left, stage right. Must match the query in movement.js. */
+@media (min-width: 760px) and (min-aspect-ratio: 11/10) {
+  h1 { font-size: min(13.5vw, 27vh); }
+  .lede { font-size: clamp(1.15rem, 1.6vw, 1.5rem); max-width: 24ch; margin-top: 1.4rem; }
+  .hero-copy { bottom: 8vh; right: auto; }
+  h2 { font-size: clamp(1.9rem, min(3.5vw, 6.4vh), 3.6rem); max-width: 13ch; }
+  .watches h2 { font-size: clamp(1.6rem, min(2.5vw, 5vh), 2.6rem); max-width: 16ch; }
+  .copy p { font-size: 1.125rem; }
+  .js .act .copy { top: 27vh; width: min(34rem, 37vw); }
+  .js .act { min-height: 330vh; }
+
+  .straps { padding-top: 5rem; padding-bottom: 12rem; }
+  .straps-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
+  .straps-head p { margin: 0 0 .6rem; }
+  .strap-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem 1.25rem; margin-top: 3rem; }
+  .strap-grid figure:first-child:nth-last-child(odd) { grid-column: auto; }
+  .strap-grid figure:first-child:nth-last-child(5) { grid-column: span 2; grid-row: span 2; }
+  .strap-grid figure:first-child:nth-last-child(5) { display: flex; flex-direction: column; }
+  .strap-grid figure:first-child:nth-last-child(5) .ph { aspect-ratio: auto; flex: 1; min-height: 0; }
+
+  .js .watches, .js .contact { padding-top: 4rem; display: flex; flex-direction: column; justify-content: center; }
+  .js .watches .copy, .js .contact .copy { width: min(34rem, 40vw); margin-top: auto; }
+  .js .watches .copy { margin-bottom: auto; }
+  .handle { font-size: clamp(2.2rem, min(4.6vw, 9vh), 4.6rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .strap-grid .ph, .js .strap-grid .ph img, .js .strap-grid figcaption {
+    transition: none; clip-path: none; transform: none; opacity: 1;
+  }
+  .btn, .handle { transition: none; }
+}
