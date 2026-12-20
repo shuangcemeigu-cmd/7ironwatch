@@ -1,14 +1,16 @@
 /* Site settings. Change the business name or the contact link here, nowhere else. */
 var SITE = {
   name: '7Iron',
-  contactUrl: 'https://instagram.com/7ironwatch'
+  contactUrl: 'mailto:7ironwatch@gmail.com'
 };
 
 (function () {
   'use strict';
   var d = document;
   var each = function (sel, fn) { Array.prototype.forEach.call(d.querySelectorAll(sel), fn); };
-  var handle = '@' + SITE.contactUrl.replace(/[/?#]+$/, '').split('/').pop();
+  var handle = SITE.contactUrl.indexOf('mailto:') === 0
+    ? SITE.contactUrl.slice(7)
+    : '@' + SITE.contactUrl.replace(/[/?#]+$/, '').split('/').pop();
 
   // Name and contact link, applied everywhere they appear.
   var fallbackName = (d.querySelector('[data-site-name]') || {}).textContent || SITE.name;
