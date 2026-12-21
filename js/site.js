@@ -1,52 +1,88 @@
-/* Site settings. Change the business name or the contact link here, nowhere else. */
-var SITE = {
-  name: '7Iron',
-  contactUrl: 'mailto:7ironwatch@gmail.com'
-};
-
 (function () {
   'use strict';
   var d = document;
   var each = function (sel, fn) { Array.prototype.forEach.call(d.querySelectorAll(sel), fn); };
-  var handle = SITE.contactUrl.indexOf('mailto:') === 0
-    ? SITE.contactUrl.slice(7)
-    : '@' + SITE.contactUrl.replace(/[/?#]+$/, '').split('/').pop();
 
-  // Name and contact link, applied everywhere they appear.
-  var fallbackName = (d.querySelector('[data-site-name]') || {}).textContent || SITE.name;
-  each('[data-site-name]', function (el) { el.textContent = SITE.name; });
-  each('[data-contact]', function (el) { el.href = SITE.contactUrl; });
-  each('[data-contact-handle]', function (el) { el.textContent = handle; });
-  each('[data-site-logo]', function (el) { el.alt = SITE.name + ' logo'; });
-  if (fallbackName !== SITE.name) d.title = d.title.split(fallbackName).join(SITE.name);
-
-  // Strap photos: a missing file removes its tile; with no tiles the heading stands alone.
-  var block = d.getElementById('straps');
-  var grid = block && block.querySelector('.strap-grid');
-  if (grid) {
-    var sync = function () {
-      if (!grid.querySelector('figure')) block.classList.add('no-photos');
-    };
-    each('.strap-grid img', function (img) {
-      var drop = function () {
-        var fig = img.closest('figure');
-        if (fig && fig.parentNode) fig.parentNode.removeChild(fig);
-        sync();
-      };
-      if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') drop();
-      else img.addEventListener('error', drop);
-    });
-    sync();
-
-    // One reveal, the first time the photos scroll into view.
-    var show = function () { grid.classList.add('in'); };
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting; })) { show(); io.disconnect(); }
-      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-      io.observe(grid);
-    } else {
-      show();
-    }
+  // Top bar gets a hairline once the page scrolls.
+  var top = d.querySelector('.top');
+  if (top) {
+    var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > (top.classList.contains('on-dark') ? window.innerHeight * 0.75 : 8)); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
+
+  // Hero photos crossfade.
+  var heroImgs = d.querySelectorAll('.hero-ph img');
+  if (heroImgs.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var h = 0;
+    setInterval(function () {
+      heroImgs[h].classList.remove('on');
+      h = (h + 1) % heroImgs.length;
+      heroImgs[h].classList.add('on');
+    }, 4200);
+  }
+
+  // Reveal cards and blocks the first time they scroll into view.
+  var targets = d.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    Array.prototype.forEach.call(targets, function (t) { io.observe(t); });
+  } else {
+    Array.prototype.forEach.call(targets, function (t) { t.classList.add('in'); });
+  }
+
+  // Brand filter.
+  each('.filters button', function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      each('.filters button', function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      each('.watch', function (w) {
+        var show = f === 'all' || w.getAttribute('data-brand') === f || (f === 'new' && w.getAttribute('data-new') === '1');
+        w.hidden = !show;
+        if (show) w.classList.add('in');
+      });
+    });
+  });
+
+  // Photo viewer.
+  var dlg = d.getElementById('viewer');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var img = dlg.querySelector('img');
+  var title = dlg.querySelector('.v-title');
+  var count = dlg.querySelector('.v-count');
+  var shots = [], idx = 0;
+  var show = function (i) {
+    idx = (i + shots.length) % shots.length;
+    img.src = shots[idx];
+    img.alt = title.textContent + ', photo ' + (idx + 1);
+    count.textContent = (idx + 1) + ' / ' + shots.length;
+  };
+  each('.ph[data-shots]', function (btn) {
+    btn.addEventListener('click', function () {
+      shots = btn.getAttribute('data-shots').split(' ');
+      title.textContent = btn.getAttribute('data-title');
+      show(0);
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.v-prev').addEventListener('click', function () { show(idx - 1); });
+  dlg.querySelector('.v-next').addEventListener('click', function () { show(idx + 1); });
+  dlg.querySelector('.v-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var x0 = null;
+  img.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
 })();
